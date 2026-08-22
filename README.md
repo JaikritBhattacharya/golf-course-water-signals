@@ -1,70 +1,46 @@
-# Golf-Course Water Sustainability Through Alternative Data
+# Golf Courses, Climate, and Water-Use Signals
 
-An environmental time-series case study that triangulates site-level evapotranspiration (ET), NOAA climate observations, land-cover comparisons, and cross-region benchmarks to investigate seasonal water-demand signals around golf courses.
+I wanted to know whether evapotranspiration data could tell us something useful about golf-course water demand without pretending it was the same thing as measured irrigation.
 
-The project treats ET as **alternative data**: a useful but incomplete proxy for water transferred from land and vegetation to the atmosphere. It does not equate ET with metered irrigation withdrawals or claim to measure operational water efficiency directly.
+I compared six sites across New York and Arizona: golf courses, forest, urban, residential, and desert-adjacent land. I then joined the ET series to monthly NOAA temperature and precipitation.
 
-## Decision question
+## Why I think this is an alternative-data project
 
-Can fragmented environmental observations be combined into a defensible early signal of when and where golf-course landscapes may face elevated water demand?
+No source answers the question by itself.
 
-That framing is relevant to sustainability research, resource planning, and operational benchmarking—but the current study remains exploratory.
+- ET shows water moving from land and vegetation into the atmosphere.
+- Temperature gives context for atmospheric demand.
+- Precipitation gives context for natural water supply.
+- Nearby land-cover types act as comparison groups.
+- New York and Arizona show how the pattern changes across very different climates.
 
-## Triangulation design
+The useful part is seeing where those signals agree and where they do not.
 
-| Evidence source | Signal contributed | Important limitation |
-|---|---|---|
-| Site-level ET time series | Seasonal atmospheric water-loss patterns | Does not isolate irrigation from rainfall, soil storage, or vegetation response |
-| NOAA temperature | Climatic demand context | Station observations may not represent exact site microclimates |
-| NOAA precipitation | Natural water-supply context | Monthly aggregation can hide timing and intensity |
-| Forest, urban, residential, and desert-adjacent sites | Comparison groups for interpreting golf-course ET | Sites differ in vegetation, soil, management, and measurement conditions |
-| New York and Arizona golf courses | Cross-climate stress test | Two regions are insufficient for broad generalization |
+## Questions I asked
 
-The value comes from agreement—or disagreement—across these signals, rather than from treating any single source as ground truth.
+1. How do ET levels and seasonal patterns differ across land-cover types?
+2. How do the New York and Arizona golf-course sites compare?
+3. Are temperature and precipitation related to short-run movement outside the ET trend and seasonal pattern?
 
-## Research questions
+## What the R script does
 
-1. How do observed ET levels and seasonal patterns differ across nearby land-cover types?
-2. How does a New York golf course compare with an Arizona golf course?
-3. Do monthly temperature and precipitation explain short-run departures from decomposed ET trend and seasonal components?
-4. Which conclusions remain stable across climate context and comparison group?
+- Cleans and standardizes six monthly ET series
+- Splits each series into trend, seasonal, and irregular components
+- Aggregates daily NOAA weather data to monthly values
+- Joins weather and ET by location, year, and month
+- Compares sites with plots, distributions, and summary statistics
+- Tests simple correlations with the irregular ET component
 
-## Analytical workflow
+The analysis is in [`ESFinal Project.R`](ESFinal%20Project.R).
 
-- Clean and standardize six ET time series
-- Decompose monthly observations into trend, seasonal, and irregular components
-- Aggregate daily NOAA temperature and precipitation records to monthly values
-- Join climate observations to site-level decomposition results by location, year, and month
-- Compare distributions and summary statistics across golf-course and non-golf benchmarks
-- Examine correlations between climate variables and the irregular ET component
-- Separate direct measurements from proxy-based interpretation
+## What the data cannot tell me
 
-## Quantitative skills demonstrated
+ET is not a meter reading for irrigation. It also reflects rainfall, vegetation, soil conditions, and stored water. The site sample is small, and the comparisons are observational, so I cannot claim that golf-course design or management caused the differences.
 
-- Multi-source data integration
-- Temporal aggregation and time-series decomposition
-- Alternative-data and proxy evaluation
-- Benchmark and comparison-group construction
-- Distributional analysis and correlation
-- Provenance-aware interpretation
-- Explicit separation of exploratory, causal, and operational claims
+The correlation work is exploratory. It does not account for lagged weather, irrigation schedules, site management, soil, or spatial dependence.
 
-## Tools
+## Reproducing the analysis
 
-The project uses R with `dplyr`, `ggplot2`, `lubridate`, and `forecast`.
+The original ET and NOAA files are not included, and the script still contains paths from the original project folder. To rerun it, add the six ET files and two NOAA files listed in the import section, replace those paths with repository-relative ones, and run the script from top to bottom.
 
-## Reproducibility status
-
-[`ESFinal Project.R`](ESFinal%20Project.R) contains the complete analysis logic, but the source ET and NOAA files are not included in this repository and the import paths point to the original local project folder. The code is therefore an archived analysis rather than a one-command reproducible package.
-
-To reproduce the study, add the six ET files and two NOAA files documented in the import section, replace the local paths with repository-relative paths, and run the script from top to bottom.
-
-## Interpretation limits
-
-- ET is a proxy for landscape water demand and atmospheric water loss, not direct irrigation consumption.
-- The comparisons are observational and do not identify a causal effect of land cover, golf-course design, or management.
-- Classical decomposition assumes a stable seasonal pattern and can be sensitive to missing values and series length.
-- Simple correlations with the irregular component do not control for lagged weather, irrigation, site management, soil conditions, or spatial dependence.
-- The site sample is too small to support general claims about golf-course sustainability.
-
-The project is best viewed as an alternative-data case study and a foundation for a future panel or hierarchical model incorporating irrigation records, satellite vegetation indices, drought indicators, soil moisture, and water-price data.
+A stronger next version would add irrigation records, satellite vegetation data, drought measures, soil moisture, and more sites.
