@@ -5,12 +5,13 @@ library(forecast)
 library(dplyr)
 
 #Load ET Data ----
-skenandoa <- read.csv("~/Desktop/ENVSTFinalData/SkenETdata.csv")
-forest <- read.csv("~/Desktop/ENVSTFinalData/NeighbouringForestofSken.csv")
-urban <- read.csv("~/Desktop/ENVSTFinalData/NewHartfordET.csv")
-phoenix_nohouse_nodesert <- read.csv("~/Desktop/ENVSTFinalData/PhoenixGolfcoursenohousenodesert.csv")
-phoenix_desert <- read.csv("~/Desktop/ENVSTFinalData/PhoenixGolfCoursewNohouses.csv")
-phoenix_houses <- read.csv("~/Desktop/ENVSTFinalData/golfcoursewHousesPhoenix.csv")
+data_dir <- Sys.getenv("ET_DATA_DIR", "data")
+skenandoa <- read.csv(file.path(data_dir, "SkenETdata.csv"))
+forest <- read.csv(file.path(data_dir, "NeighbouringForestofSken.csv"))
+urban <- read.csv(file.path(data_dir, "NewHartfordET.csv"))
+phoenix_nohouse_nodesert <- read.csv(file.path(data_dir, "PhoenixGolfcoursenohousenodesert.csv"))
+phoenix_desert <- read.csv(file.path(data_dir, "PhoenixGolfCoursewNohouses.csv"))
+phoenix_houses <- read.csv(file.path(data_dir, "golfcoursewHousesPhoenix.csv"))
 
 head(skenandoa)
 
@@ -161,8 +162,8 @@ title("Phoenix Golf - Houses (AZ)", line = -1, outer = TRUE)
 #Data Wrangling of Air Temp and Precipitation ----
 
 #Import daily NOAA Data for monthly air temp and precipitation to help with interpretation
-rome.full<-read.csv("~/Desktop/ENVSTFinalData/romefullupdate.csv")
-phoenix.full<-read.csv("~/Desktop/ENVSTFinalData/phoenixfullupdate.csv")
+rome.full<-read.csv(file.path(data_dir, "romefullupdate.csv"))
+phoenix.full<-read.csv(file.path(data_dir, "phoenixfullupdate.csv"))
 
 #Average temperature in F and rename
 rome.full$TAVG_F <- (rome.full$TMAX + rome.full$TMIN) / 2
